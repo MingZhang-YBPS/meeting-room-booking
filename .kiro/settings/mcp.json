@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "redmine": {
+      "url": "https://demo.kiro.love/mcp/sse",
+      "headers": {
+        "X-Redmine-User": "dev01"
+      }
+    }
+  }
+}

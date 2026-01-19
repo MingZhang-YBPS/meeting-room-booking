@@ -1,0 +1,48 @@
+# Production Environment Configuration
+# Uses Amazon RDS for MySQL
+
+spring:
+  # MySQL Database Configuration for RDS
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:3306/meetingroomdb
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    
+    # Connection pool settings for production
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA Configuration for MySQL
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  
+  # SQL Initialization
+  sql:
+    init:
+      mode: never
+
+# Server Configuration
+server:
+  port: 8080
+
+# Logging Configuration for Production
+logging:
+  level:
+    com.meetingroom: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
